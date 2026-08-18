@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  background: #f6f8f7;
+}
+
+h1, h2, h3, .font-heading {
+  font-family: var(--font-heading), var(--font-sans), system-ui, sans-serif;
+}
+
+/* Soft radial "orb" accents used behind the hero — matches the main Milik marketing site */
+.bg-orbs {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-orbs::before,
+.bg-orbs::after {
+  content: "";
+  position: absolute;
+  width: 32rem;
+  height: 32rem;
+  border-radius: 9999px;
+  filter: blur(10px);
+}
+
+.bg-orbs::before {
+  top: -8rem;
+  left: -10rem;
+  background: radial-gradient(circle, rgba(24, 160, 111, 0.16) 0%, rgba(24, 160, 111, 0) 72%);
+}
+
+.bg-orbs::after {
+  top: -6rem;
+  right: -12rem;
+  background: radial-gradient(circle, rgba(255, 140, 0, 0.14) 0%, rgba(255, 140, 0, 0) 72%);
+}
